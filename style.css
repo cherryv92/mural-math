@@ -1,7 +1,7 @@
 /* Mural Math — styles
    Palette: #440B0B / #EFFBCE main, #B77529 secondary, #0F198E tertiary,
    #0E0C0C darkest, #F2F2F5 lightest. Light and dark themes are swapped with
-   the data-theme attribute on <html> (see js/theme.js). */
+   the data-theme attribute on <html> (see theme.js). */
 
 :root,
 [data-theme="light"] {
