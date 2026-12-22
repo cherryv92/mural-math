@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mural Math — mural paint calculator</title>
+<meta name="description" content="Work out how much paint, how many brushes and rollers, and how much primer and sealer your mural needs. Add your colors or upload an image and we size each color for you.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mural Math">
+<meta property="og:description" content="Turn a wall size and a sketch into a paint and supply list.">
+<meta name="theme-color" content="#EFFBCE">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@600;700;800&amp;display=swap">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+
+<div class="page">
+
+<!-- nav -->
+<header class="nav">
+  <div class="brand">
+    <span class="brand-logo"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M11 21Q28 -3 45 21" stroke="var(--ink)" stroke-width="3.5" fill="none" stroke-linecap="round"></path><path d="M10 20h36l-3 30a4 4 0 0 1-4 3.500H17a4 4 0 0 1-4-3.500z" fill="#0F198E"></path><rect x="7" y="16" width="42" height="9" rx="4.500" fill="#B77529"></rect><path d="M13 25v8a3 3 0 0 0 6 0v-8z" fill="#EFFBCE"></path><circle cx="26" cy="38" r="2.200" fill="#EFFBCE"></circle><circle cx="38" cy="38" r="2.200" fill="#EFFBCE"></circle><path d="M28 43Q32 47 36 43" stroke="#EFFBCE" stroke-width="2.200" fill="none" stroke-linecap="round"></path><circle cx="22" cy="43.500" r="2.500" fill="#B77529"></circle><circle cx="42" cy="43.500" r="2.500" fill="#B77529"></circle></svg></span>
+    <div class="brand-text">
+      <span class="f brand-name">Mural Math</span>
+      <span class="brand-tag">Project calculator</span>
+    </div>
+  </div>
+  <button type="button" class="chip theme-toggle" id="theme-toggle" aria-pressed="false">
+    <span class="when-light"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg><span class="tl">Night mode</span></span>
+    <span class="when-dark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span class="tl">Day mode</span></span>
+  </button>
+</header>
+
+<!-- hero -->
+<section class="hero">
+  <div class="hero-copy">
+    <h1 class="f">How much paint does your mural need?</h1>
+    <p>Tell us about your wall and we'll tally up the paint, brushes, rollers and sealer for the shopping trip.</p>
+    <div class="row wrap gap10">
+      <button type="button" class="chip on cta" id="try-sample">Try a sample mural</button>
+      <a class="chip cta" href="#calculator">Enter my own wall</a>
+    </div>
+    <p class="status" id="sample-status" role="status"></p>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 -4 56 60" aria-hidden="true"><path d="M11 21Q28 -3 45 21" stroke="#EFFBCE" stroke-width="3.5" fill="none" stroke-linecap="round"></path><path d="M10 20h36l-3 30a4 4 0 0 1-4 3.500H17a4 4 0 0 1-4-3.500z" fill="#0F198E" stroke="#EFFBCE"></path><rect x="7" y="16" width="42" height="9" rx="4.500" fill="#B77529"></rect><path d="M13 25v8a3 3 0 0 0 6 0v-8z" fill="#EFFBCE"></path><circle cx="26" cy="38" r="2.200" fill="#EFFBCE"></circle><circle cx="38" cy="38" r="2.200" fill="#EFFBCE"></circle><path d="M28 43Q32 47 36 43" stroke="#EFFBCE" stroke-width="2.200" fill="none" stroke-linecap="round"></path><circle cx="22" cy="43.500" r="2.500" fill="#B77529"></circle><circle cx="42" cy="43.500" r="2.500" fill="#B77529"></circle></svg>
+    <span class="sp sp1"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -10L2.6 -2.6L10 0L2.6 2.6L0 10L-2.6 2.6L-10 0L-2.6 -2.6Z" fill="#EFFBCE"></path></svg></span>
+    <span class="sp sp2"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -10L2.6 -2.6L10 0L2.6 2.6L0 10L-2.6 2.6L-10 0L-2.6 -2.6Z" fill="#B77529"></path></svg></span>
+    <span class="sp sp3"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -10L2.6 -2.6L10 0L2.6 2.6L0 10L-2.6 2.6L-10 0L-2.6 -2.6Z" fill="#EFFBCE"></path></svg></span>
+  </div>
+</section>
+
+<main id="calculator" class="calc">
+
+<!-- form -->
+<form class="form" id="form" novalidate>
+
+  <!-- 1 size -->
+  <section class="step-block" aria-labelledby="h-size">
+    <h2 class="step-title f" id="h-size"><span class="badge f">1</span>How big is the wall?</h2>
+    <div class="row gap10" role="group" aria-label="How to enter the size">
+      <button type="button" class="seg on" id="mode-dims" aria-pressed="true">Width × Height</button>
+      <button type="button" class="seg" id="mode-sqft" aria-pressed="false">Total sq ft</button>
+    </div>
+    <div class="dims" id="panel-dims">
+      <div class="field"><label for="w">Width (ft)</label><input id="w" class="num" type="number" min="0" step="any" inputmode="decimal" value="20"></div>
+      <span class="f times" aria-hidden="true">×</span>
+      <div class="field"><label for="h">Height (ft)</label><input id="h" class="num" type="number" min="0" step="any" inputmode="decimal" value="10"></div>
+    </div>
+    <div class="field" id="panel-sqft" hidden><label for="sqft">Total area (sq ft)</label><input id="sqft" class="num" type="number" min="0" step="any" inputmode="decimal" value="200"></div>
+  </section>
+
+  <!-- 2 material -->
+  <section class="step-block" aria-labelledby="h-mat">
+    <h2 class="step-title f" id="h-mat"><span class="badge f">2</span>What's the wall made of?</h2>
+    <div class="row wrap gap10" role="group" aria-label="Wall material">
+      <button type="button" class="chip" data-mat="drywall" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="8" cy="9" r="1"></circle><circle cx="16" cy="15" r="1"></circle></svg>Drywall</button>
+      <button type="button" class="chip on" data-mat="brick" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 9.3v5.4M9 14.7V20"></path></svg>Brick</button>
+      <button type="button" class="chip" data-mat="concrete" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 9h2M14 8h3M9 14h3M16 15h1M6 17h1"></path></svg>Concrete</button>
+      <button type="button" class="chip" data-mat="stucco" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 7q3-3 6 0t6 0t6 0M3 12q3-3 6 0t6 0t6 0M3 17q3-3 6 0t6 0t6 0"></path></svg>Stucco</button>
+      <button type="button" class="chip" data-mat="wood" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10c6-2.5 12 2.5 18 0M3 15c6-2.5 12 2.5 18 0"></path></svg>Wood</button>
+    </div>
+  </section>
+
+  <!-- 3 place -->
+  <section class="step-block" aria-labelledby="h-place">
+    <h2 class="step-title f" id="h-place"><span class="badge f">3</span>Inside or outside?</h2>
+    <div class="row gap10" role="group" aria-label="Indoor or outdoor">
+      <button type="button" class="opt" data-place="in" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11L12 4l8 7v9H4z"></path><path d="M10 20v-5h4v5"></path></svg>Indoor</button>
+      <button type="button" class="opt on" data-place="out" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"></path></svg>Outdoor</button>
+    </div>
+  </section>
+
+  <!-- 4 colors -->
+  <section class="step-block" aria-labelledby="h-colors">
+    <h2 class="step-title f" id="h-colors"><span class="badge f">4</span>Paint colors</h2>
+    <div class="row wrap gap10 center" id="color-list"></div>
+    <div class="row">
+      <button type="button" class="chip" id="add-color" aria-expanded="false" aria-controls="picker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add color</button>
+    </div>
+    <div class="panel picker" id="picker" role="group" aria-label="Choose a new paint color" hidden>
+      <div class="wheel" id="wheel" role="img" aria-label="Color wheel. Click or drag to pick a hue and saturation. The lightness slider and hex box below do the same."><span class="wheel-dot" id="wheel-dot"></span></div>
+      <div class="field wide"><label for="light">Lightness</label><input id="light" type="range" min="5" max="95" value="50"></div>
+      <div class="row gap12 end wide">
+        <span class="swatch big" id="pk-swatch" aria-hidden="true"></span>
+        <div class="field grow"><label for="hex">Hex code</label><input id="hex" class="num small" type="text" value="#000000" maxlength="7" spellcheck="false" autocomplete="off"></div>
+      </div>
+      <div class="row gap10 wide">
+        <button type="button" class="chip on grow" id="pk-add">Add this color</button>
+        <button type="button" class="chip grow" id="pk-cancel">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 brushes -->
+  <section class="step-block" aria-labelledby="h-brush">
+    <h2 class="step-title f" id="h-brush"><span class="badge f">5</span>Brushes <span class="opt-note">(optional)</span></h2>
+    <p class="help">How many brushes for each color, and which size.</p>
+    <div class="col gap10" id="brush-list"></div>
+  </section>
+
+  <!-- 6 image -->
+  <section class="step-block" aria-labelledby="h-img">
+    <h2 class="step-title f" id="h-img"><span class="badge f">6</span>Match an image <span class="opt-note">(optional)</span></h2>
+    <p class="help">Upload your sketch or reference. We find the main colors, see how much of the image each one fills, and size the paint to match.</p>
+    <label class="chip upload">
+      <input type="file" id="img-file" accept="image/*">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>Upload image
+    </label>
+    <p class="status" id="img-status" role="status" aria-live="polite"></p>
+    <div class="col gap14" id="img-result" hidden>
+      <img id="img-preview" class="img-preview" alt="Your uploaded reference image">
+      <div class="row wrap gap8 center" role="group" aria-label="How many colors to find">
+        <span class="lbl">Find</span>
+        <span class="row gap8" id="k-opts"></span>
+        <span class="lbl">colors</span>
+      </div>
+      <div class="col gap10" id="img-colors"></div>
+      <p class="lbl" id="img-total"></p>
+      <div class="row wrap gap10">
+        <button type="button" class="chip on grow" id="img-apply">Use these colors</button>
+        <button type="button" class="chip grow" id="img-clear">Remove image</button>
+      </div>
+    </div>
+  </section>
+
+</form>
+
+<!-- results -->
+<section class="results" aria-labelledby="h-results">
+  <div class="results-head">
+    <div>
+      <span class="eyebrow">Stock up</span>
+      <h2 class="f" id="h-results" tabindex="-1">Your supply list</h2>
+      <p class="sub">A starting estimate for your mural.</p>
+    </div>
+    <span class="pill-blue" id="area-pill" aria-live="polite">200 sq ft</span>
+  </div>
+
+  <div class="match" id="match" hidden>
+    <img id="match-img" alt="The mural image these amounts are based on">
+    <div class="match-txt">
+      <span class="f match-title">Matched to your image</span>
+      <div class="match-bar" id="match-bar" aria-hidden="true"></div>
+      <span class="rd">Each color's paint is sized by how much of the image it fills.</span>
+    </div>
+  </div>
+
+  <ul class="rows">
+    <li class="rowcard">
+      <div class="tile"><svg viewBox="0 0 140 140" role="img" aria-label="A smiling paint can"><path d="M36 44Q70 4 104 44" stroke="#440B0B" stroke-width="6" fill="none" stroke-linecap="round"></path><rect x="34" y="50" width="72" height="74" rx="12" fill="#0F198E"></rect><rect x="29" y="42" width="82" height="16" rx="8" fill="#B77529"></rect><path d="M38 56v20a5 5 0 0 0 10 0V56z" fill="#F2F2F5"></path><rect x="52" y="74" width="46" height="40" rx="10" fill="#EFFBCE"></rect><circle cx="66" cy="90" r="3.2" fill="#0E0C0C"></circle><circle cx="84" cy="90" r="3.2" fill="#0E0C0C"></circle><path d="M69 98Q75 104 81 98" stroke="#0E0C0C" stroke-width="2.4" fill="none" stroke-linecap="round"></path><circle cx="60" cy="98" r="4" fill="#B77529"></circle><circle cx="90" cy="98" r="4" fill="#B77529"></circle></svg></div>
+      <div class="txt">
+        <span class="f rt">Paint</span>
+        <span class="rd">For the mural colors</span>
+        <div class="chips" id="paint-chips"></div>
+        <span class="rn" id="paint-note"></span>
+      </div>
+      <div class="amt"><span class="f n" id="paint-n">0</span><span class="u" id="paint-u">quarts total</span></div>
+    </li>
+    <li class="rowcard">
+      <div class="tile"><svg viewBox="0 0 140 140" role="img" aria-label="Two smiling paint brushes"><g transform="rotate(24 70 76)"><rect x="62" y="6" width="16" height="58" rx="8" fill="#0F198E"></rect><rect x="58" y="60" width="24" height="22" rx="3" fill="#B77529"></rect><path d="M58 82h24v22q0 14-12 18q-12-4-12-18z" fill="#440B0B"></path></g><g transform="rotate(-22 70 76)"><rect x="62" y="6" width="16" height="58" rx="8" fill="#440B0B"></rect><rect x="58" y="60" width="24" height="22" rx="3" fill="#F2F2F5"></rect><path d="M58 82h24v22q0 14-12 18q-12-4-12-18z" fill="#0F198E"></path><circle cx="64.500" cy="98" r="2.600" fill="#EFFBCE"></circle><circle cx="75.500" cy="98" r="2.600" fill="#EFFBCE"></circle><path d="M65 105Q70 110 75 105" stroke="#EFFBCE" stroke-width="2.200" fill="none" stroke-linecap="round"></path></g></svg></div>
+      <div class="txt">
+        <span class="f rt">Brushes</span>
+        <span class="rd">For edges and details</span>
+        <span class="rn" id="brush-note"></span>
+      </div>
+      <div class="amt"><span class="f n" id="brush-n">0</span><span class="u" id="brush-u">brushes</span></div>
+    </li>
+    <li class="rowcard">
+      <div class="tile"><svg viewBox="0 0 140 140" role="img" aria-label="A smiling paint roller"><path d="M112 40H124Q134 40 134 50V74Q134 84 124 84H72V98" stroke="#440B0B" stroke-width="6" fill="none" stroke-linecap="round"></path><rect x="60" y="96" width="24" height="40" rx="12" fill="#B77529"></rect><rect x="14" y="20" width="98" height="40" rx="20" fill="#0F198E"></rect><circle cx="48" cy="38" r="3.600" fill="#EFFBCE"></circle><circle cx="78" cy="38" r="3.600" fill="#EFFBCE"></circle><path d="M56 46Q63 53 70 46" stroke="#EFFBCE" stroke-width="2.600" fill="none" stroke-linecap="round"></path><circle cx="38" cy="46" r="4.500" fill="#B77529"></circle><circle cx="88" cy="46" r="4.500" fill="#B77529"></circle></svg></div>
+      <div class="txt">
+        <span class="f rt">Rollers</span>
+        <span class="rd">For broad, even coverage</span>
+        <span class="rn" id="roller-note"></span>
+      </div>
+      <div class="amt"><span class="f n" id="roller-n">0</span><span class="u" id="roller-u">rollers</span></div>
+    </li>
+    <li class="rowcard">
+      <div class="tile"><svg viewBox="0 0 140 140" role="img" aria-label="A smiling quart of primer"><path d="M38 66Q70 26 102 66" stroke="#B77529" stroke-width="5" fill="none" stroke-linecap="round"></path><rect x="36" y="62" width="68" height="62" rx="11" fill="#440B0B"></rect><rect x="32" y="54" width="76" height="14" rx="7" fill="#B77529"></rect><path d="M36 100h68v13a11 11 0 0 1-11 11H47a11 11 0 0 1-11-11z" fill="#0F198E"></path><circle cx="58" cy="80" r="3.400" fill="#EFFBCE"></circle><circle cx="82" cy="80" r="3.400" fill="#EFFBCE"></circle><path d="M64 87Q70 93 76 87" stroke="#EFFBCE" stroke-width="2.400" fill="none" stroke-linecap="round"></path><circle cx="50" cy="88" r="4" fill="#B77529"></circle><circle cx="90" cy="88" r="4" fill="#B77529"></circle><path d="M70 12Q80 26 70 32Q60 26 70 12Z" fill="#0F198E"></path></svg></div>
+      <div class="txt">
+        <span class="f rt">Primer</span>
+        <span class="rd">For a clean, even base</span>
+        <span class="rn" id="primer-note"></span>
+      </div>
+      <div class="amt"><span class="f n" id="primer-n">0</span><span class="u" id="primer-u">quarts</span></div>
+    </li>
+    <li class="rowcard">
+      <div class="tile"><svg viewBox="0 0 140 140" role="img" aria-label="A smiling jug of clear coating"><rect x="54" y="12" width="32" height="16" rx="5" fill="#440B0B"></rect><rect x="56" y="26" width="28" height="22" rx="6" fill="#F2F2F5"></rect><path d="M100 64h10q10 0 10 10v24q0 10-10 10h-10" stroke="#F2F2F5" stroke-width="7" fill="none" stroke-linecap="round"></path><rect x="34" y="42" width="72" height="86" rx="18" fill="#F2F2F5"></rect><circle cx="56" cy="64" r="3.400" fill="#0E0C0C"></circle><circle cx="84" cy="64" r="3.400" fill="#0E0C0C"></circle><path d="M63 71Q70 78 77 71" stroke="#0E0C0C" stroke-width="2.400" fill="none" stroke-linecap="round"></path><circle cx="48" cy="72" r="4" fill="#B77529"></circle><circle cx="92" cy="72" r="4" fill="#B77529"></circle><rect x="42" y="88" width="56" height="32" rx="9" fill="#0F198E"></rect><path d="M70 94L72.600 101.400L80 104L72.600 106.600L70 114L67.400 106.600L60 104L67.400 101.400Z" fill="#EFFBCE"></path></svg></div>
+      <div class="txt">
+        <span class="f rt">Protective coating</span>
+        <span class="rd">For the finishing layer</span>
+        <span class="rn" id="coat-note"></span>
+      </div>
+      <div class="amt"><span class="f n" id="coat-n">0</span><span class="u" id="coat-u">gallons</span></div>
+    </li>
+  </ul>
+
+  <p class="foot"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -10L2.6 -2.6L10 0L2.6 2.6L0 10L-2.6 2.6L-10 0L-2.6 -2.6Z" ></path></svg><span>Rough estimate only, rounded up with 10% extra. Check product labels for coverage and coat count.</span></p>
+</section>
+
+</main>
+
+<section class="how" aria-labelledby="h-how">
+  <h2 class="f" id="h-how">From sketch to shopping list</h2>
+  <ol>
+    <li><h3 class="f">Describe the wall</h3><p>Size, material, and indoor or outdoor. Rough brick soaks up more paint than drywall, so the estimate changes with the surface.</p></li>
+    <li><h3 class="f">Match the artwork</h3><p>Upload a sketch and Mural Math finds its main colors and measures how much of the design each one fills.</p></li>
+    <li><h3 class="f">Buy the right amount</h3><p>Get quarts for each color, plus brushes, rollers, primer and sealer. Images stay on your device.</p></li>
+  </ol>
+</section>
+</div>
+
+<script src="js/sample.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
