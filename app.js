@@ -32,7 +32,8 @@
     pk: { h: 210, s: 70, l: 50 },
     imgK: 4,
     imgColors: [],
-    imgUrl: ''
+    imgUrl: '',
+    matchUrl: '' // image the current paint split came from
   };
   var bins = null; // color histogram of the uploaded image
 
@@ -190,7 +191,20 @@
       ? '2 coats of clear sealer to guard against sun and rain'
       : '1 coat of clear sealer for a tough, wipeable finish';
 
+    renderMatch(c);
     renderImageTotals(c);
+  }
+
+  function renderMatch(c) {
+    var show = c.shareOK && !!state.matchUrl;
+    $('match').hidden = !show;
+    if (!show) return;
+    $('match-img').src = state.matchUrl;
+    var bar = $('match-bar');
+    bar.textContent = '';
+    state.list.forEach(function (item) {
+      bar.appendChild(el('span', { style: 'width:' + c.shareOf(item) * 100 + '%;background:' + item.hex }));
+    });
   }
 
   /* ---------------------------------------------------------- size / wall */
@@ -415,7 +429,10 @@
       .filter(function (o) { return o.pct > 0; });
   }
 
-  function setStatus(msg) { $('img-status').textContent = msg || ''; }
+  function setStatus(msg) {
+    $('img-status').textContent = msg || '';
+    $('sample-status').textContent = '';
+  }
 
   function renderImage() {
     var has = !!state.imgUrl;
@@ -475,43 +492,74 @@
 
     var reader = new FileReader();
     reader.onerror = function () { setStatus('We could not read that file.'); };
-    reader.onload = function () {
-      var im = new Image();
-      im.onerror = function () { setStatus('That file does not look like an image we can open.'); };
-      im.onload = function () {
-        try {
-          if (!im.width || !im.height) { setStatus('That image has no size we can read.'); return; }
-          var draw = function (max) {
-            var k = Math.min(1, max / Math.max(im.width, im.height));
-            var cv = document.createElement('canvas');
-            cv.width = Math.max(1, Math.round(im.width * k));
-            cv.height = Math.max(1, Math.round(im.height * k));
-            var cx = cv.getContext('2d', { willReadFrequently: true });
-            cx.drawImage(im, 0, 0, cv.width, cv.height);
-            return { cv: cv, cx: cx };
-          };
-          var small = draw(110);
-          var px = small.cx.getImageData(0, 0, small.cv.width, small.cv.height).data;
-          var b = { n: new Float64Array(4096), r: new Float64Array(4096), g: new Float64Array(4096), b: new Float64Array(4096) };
-          for (var i = 0; i < px.length; i += 4) {
-            if (px[i + 3] < 128) continue; // skip see-through pixels
-            var key = ((px[i] >> 4) << 8) | ((px[i + 1] >> 4) << 4) | (px[i + 2] >> 4);
-            b.n[key] += 1; b.r[key] += px[i]; b.g[key] += px[i + 1]; b.b[key] += px[i + 2];
-          }
-          var cols = analyze(b, state.imgK);
-          if (!cols.length) { setStatus('We could not find any colors in that image.'); return; }
-          bins = b;
-          state.imgColors = cols;
-          state.imgUrl = draw(640).cv.toDataURL('image/jpeg', 0.82);
-          setStatus('');
-          renderImage(); renderResults();
-        } catch (err) {
-          setStatus('Something went wrong reading that image.');
-        }
-      };
-      im.src = reader.result;
-    };
+    reader.onload = function () { loadImage(reader.result); };
     reader.readAsDataURL(file);
+  }
+
+  // Finds the colors in an image given as a data URL, then calls done().
+  function loadImage(src, done) {
+    var im = new Image();
+    im.onerror = function () { setStatus('That file does not look like an image we can open.'); };
+    im.onload = function () {
+      try {
+        if (!im.width || !im.height) { setStatus('That image has no size we can read.'); return; }
+        var draw = function (max) {
+          var k = Math.min(1, max / Math.max(im.width, im.height));
+          var cv = document.createElement('canvas');
+          cv.width = Math.max(1, Math.round(im.width * k));
+          cv.height = Math.max(1, Math.round(im.height * k));
+          var cx = cv.getContext('2d', { willReadFrequently: true });
+          cx.drawImage(im, 0, 0, cv.width, cv.height);
+          return { cv: cv, cx: cx };
+        };
+        var small = draw(110);
+        var px = small.cx.getImageData(0, 0, small.cv.width, small.cv.height).data;
+        var b = { n: new Float64Array(4096), r: new Float64Array(4096), g: new Float64Array(4096), b: new Float64Array(4096) };
+        for (var i = 0; i < px.length; i += 4) {
+          if (px[i + 3] < 128) continue; // skip see-through pixels
+          var key = ((px[i] >> 4) << 8) | ((px[i + 1] >> 4) << 4) | (px[i + 2] >> 4);
+          b.n[key] += 1; b.r[key] += px[i]; b.g[key] += px[i + 1]; b.b[key] += px[i + 2];
+        }
+        var cols = analyze(b, state.imgK);
+        if (!cols.length) { setStatus('We could not find any colors in that image.'); return; }
+        bins = b;
+        state.imgColors = cols;
+        state.imgUrl = draw(640).cv.toDataURL('image/jpeg', 0.82);
+        setStatus('');
+        renderImage(); renderResults();
+        if (done) done();
+      } catch (err) {
+        setStatus('Something went wrong reading that image.');
+      }
+    };
+    im.src = src;
+  }
+
+  // Replaces the paint colors with the ones found in the image.
+  function applyImageColors() {
+    if (!state.imgColors.length) return;
+    state.list = state.imgColors.map(function (c, i) {
+      return { id: state.nextId + i, hex: c.hex, count: 2, size: 'm', share: c.pct / 100 };
+    });
+    state.nextId += state.imgColors.length;
+    state.matchUrl = state.imgUrl;
+    renderColors(); renderBrushes(); renderResults();
+  }
+
+  function bindSample() {
+    $('try-sample').addEventListener('click', function () {
+      if (!window.MURAL_MATH_SAMPLE) {
+        $('sample-status').textContent = 'The sample mural did not load. Refresh the page to try again.';
+        return;
+      }
+      state.imgK = 4;
+      loadImage(window.MURAL_MATH_SAMPLE, function () {
+        applyImageColors();
+        var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        $('h-results').focus({ preventScroll: true });
+        document.querySelector('.results').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
   }
 
   function bindImage() {
@@ -530,14 +578,7 @@
       renderImage();
     });
 
-    $('img-apply').addEventListener('click', function () {
-      if (!state.imgColors.length) return;
-      state.list = state.imgColors.map(function (c, i) {
-        return { id: state.nextId + i, hex: c.hex, count: 2, size: 'm', share: c.pct / 100 };
-      });
-      state.nextId += state.imgColors.length;
-      renderColors(); renderBrushes(); renderResults();
-    });
+    $('img-apply').addEventListener('click', applyImageColors);
   }
 
   /* ----------------------------------------------------------------- theme */
@@ -582,6 +623,7 @@
     bindForm();
     bindPicker();
     bindImage();
+    bindSample();
     bindTheme();
     renderMode(); renderMaterial(); renderPlace();
     renderColors(); renderBrushes(); renderImage();

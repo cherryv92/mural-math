@@ -169,6 +169,8 @@ label { font-weight: 800; font-size: 14px; }
 .sp2 { width: 24px; height: 24px; right: 30px; top: 60px; }
 .sp3 { width: 28px; height: 28px; right: 50px; bottom: 34px; }
 
+.cta { min-height: 54px; padding: 8px 24px; font-size: 17px; text-decoration: none; }
+
 /* ---------- calculator ---------- */
 .calc { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
 
@@ -264,6 +266,16 @@ input[type="range"] { width: 100%; accent-color: var(--ink); }
   padding: 12px 20px; border-radius: 999px; white-space: nowrap;
 }
 
+.results h2:focus { outline: none; }
+.match {
+  display: flex; align-items: center; gap: 18px;
+  border: 3px solid var(--ink); border-radius: 22px; padding: 10px 24px 10px 10px;
+}
+.match img { width: 176px; max-height: 120px; object-fit: cover; border-radius: 14px; flex-shrink: 0; }
+.match-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.match-title { font-size: 22px; font-weight: 600; line-height: 1.1; }
+.match-bar { display: flex; height: 22px; border: 3px solid var(--ink); border-radius: 999px; overflow: hidden; }
+
 .rows { display: flex; flex-direction: column; gap: 14px; }
 .rowcard {
   background: var(--card); border: 3px solid var(--ink); border-radius: 22px;
@@ -288,6 +300,13 @@ input[type="range"] { width: 100%; accent-color: var(--ink); }
 .foot svg { width: 16px; height: 16px; }
 .foot path { fill: var(--blue); }
 
+/* ---------- how it works ---------- */
+.how { border-top: 3px solid var(--ink); padding-top: 36px; display: flex; flex-direction: column; gap: 22px; }
+.how h2 { font-size: 34px; line-height: 1.1; font-weight: 700; }
+.how ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.how h3 { margin: 0 0 6px; font-size: 22px; font-weight: 600; }
+.how li p { font-size: 16px; font-weight: 600; line-height: 1.5; max-width: 42ch; }
+
 /* ---------- small screens ---------- */
 @media (max-width: 700px) {
   .page { padding: 0 16px 40px; gap: 26px; }
@@ -304,6 +323,12 @@ input[type="range"] { width: 100%; accent-color: var(--ink); }
   .hero-art { width: 200px; height: 200px; }
   .hero-art > svg { width: 150px; height: 150px; }
   .sp1 { left: 40px; top: 34px; } .sp2 { right: 20px; top: 42px; } .sp3 { right: 34px; bottom: 24px; }
+  .match { flex-direction: column; align-items: stretch; gap: 12px; padding: 10px; }
+  .match img { width: 100%; max-height: 180px; }
+  .match-txt { padding: 0 6px 6px; }
+  .how { padding-top: 26px; }
+  .how h2 { font-size: 28px; }
+  .how ol { grid-template-columns: 1fr; gap: 20px; }
   .calc { gap: 28px; }
   .form { flex-basis: 100%; max-width: none; padding: 20px; box-shadow: 5px 5px 0 var(--shadow); }
   .results { flex-basis: 100%; gap: 16px; }
@@ -323,6 +348,6 @@ input[type="range"] { width: 100%; accent-color: var(--ink); }
 }
 
 @media print {
-  .theme-toggle, .skip, .form { display: none; }
+  .theme-toggle, .skip, .form, .hero .row, .how { display: none; }
   .results { position: static; }
 }
